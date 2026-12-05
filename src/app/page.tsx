@@ -188,7 +188,7 @@ export default function KludnyUcetApp() {
       setShowAddModal(false);
       fetchSubscriptions();
     }
-
+};
 
   const updateUsage = async (id: string, rating: 'high' | 'low' | 'unused') => {
     setSubs((prev) => prev.map((s) => (s.id === id ? { ...s, usage_rating: rating } : s)));
