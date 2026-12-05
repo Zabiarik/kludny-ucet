@@ -42,162 +42,9 @@ interface Subscription {
   cancel_steps: string[] | null;
 }
 
-const EXTRA_SK_TEMPLATES: ServiceTemplate[] = [
-  {
-    name: 'Voyo',
-    category: 'Streaming',
-    defaultAmount: 5.99,
-    cancelUrl: 'https://voyo.markiza.sk/moj-ucet',
-    cancelSteps: [
-      'Prihlás sa na webe voyo.markiza.sk do svojho účtu.',
-      'Prejdi do sekcie Môj účet → Predplatné.',
-      'Klikni na Zrušiť predplatné a potvrď ukončenie.',
-    ],
-  },
-  {
-    name: 'Canal+',
-    category: 'Streaming',
-    defaultAmount: 7.49,
-    cancelUrl: 'https://www.canalplus.sk/moj-ucet',
-    cancelSteps: [
-      'Otvor web canalplus.sk a prihlás sa do profilu.',
-      'V časti Môj účet otvor správu predplatného.',
-      'Zvoľ Zrušiť automatické obnovovanie.',
-    ],
-  },
-  {
-    name: 'Max (HBO)',
-    category: 'Streaming',
-    defaultAmount: 7.99,
-    cancelUrl: 'https://auth.max.com/subscription',
-    cancelSteps: [
-      'Otvor max.com a prihlás sa do svojho účtu.',
-      'Klikni na ikonu profilu vpravo hore → Predplatné.',
-      'Vyber Zrušiť predplatné a potvrď.',
-    ],
-  },
-  {
-    name: 'SkyShowtime',
-    category: 'Streaming',
-    defaultAmount: 5.99,
-    cancelUrl: 'https://www.skyshowtime.com/sk/account',
-    cancelSteps: [
-      'Prihlás sa na skyshowtime.com.',
-      'Otvor Účet → Plány a platby.',
-      'Klikni na Zrušiť plán a dokonči potvrdenie.',
-    ],
-  },
-  {
-    name: 'Disney+',
-    category: 'Streaming',
-    defaultAmount: 8.99,
-    cancelUrl: 'https://www.disneyplus.com/account',
-    cancelSteps: [
-      'Prihlás sa cez prehliadač na disneyplus.com.',
-      'Klikni na svoj profil → Účet → Predplatné.',
-      'Zvoľ Zrušiť predplatné.',
-    ],
-  },
-  {
-    name: 'iCloud+',
-    category: 'Cloud',
-    defaultAmount: 2.99,
-    cancelUrl: 'https://support.apple.com/sk-sk/118428',
-    cancelSteps: [
-      'Na iPhone/iPade otvor Nastavenia → svoje meno (Apple ID) → iCloud.',
-      'Ťukni na Spravovať úložisko účtu → Zmeniť plán úložiska.',
-      'Vyber Možnosti zníženia plánu a zvoľ bezplatných 5 GB.',
-    ],
-  },
-  {
-    name: 'Google One',
-    category: 'Cloud',
-    defaultAmount: 1.99,
-    cancelUrl: 'https://one.google.com/settings',
-    cancelSteps: [
-      'Otvor one.google.com/settings.',
-      'Rozbaľ položku Zrušiť členstvo.',
-      'Klikni na Zrušiť členstvo a potvrď.',
-    ],
-  },
-  {
-    name: 'PlayStation Plus',
-    category: 'Hry',
-    defaultAmount: 8.99,
-    cancelUrl: 'https://www.playstation.com/acct/management',
-    cancelSteps: [
-      'Prihlás sa do svojho účtu PlayStation Network cez web alebo konzolu.',
-      'Prejdi do časti Predplatné (Subscriptions).',
-      'Pri PlayStation Plus vyber Zrušiť predplatné (Cancel Subscription).',
-    ],
-  },
-  {
-    name: 'Xbox Game Pass',
-    category: 'Hry',
-    defaultAmount: 10.99,
-    cancelUrl: 'https://account.microsoft.com/services',
-    cancelSteps: [
-      'Prihlás sa na account.microsoft.com/services.',
-      'Pri Xbox Game Pass klikni na Spravovať (Manage).',
-      'Zvoľ Zrušiť predplatné (Cancel subscription).',
-    ],
-  },
-  {
-    name: 'AlzaPlus+',
-    category: 'Nákupy',
-    defaultAmount: 1.0,
-    cancelUrl: 'https://www.alza.sk/moje-alza/alzaplus',
-    cancelSteps: [
-      'Prihlás sa na alza.sk do sekcie Moja Alza → AlzaPlus+.',
-      'Klikni na Nastavenie členstva.',
-      'Zruš automatické predlžovanie členstva.',
-    ],
-  },
-  {
-    name: 'Wolt+',
-    category: 'Doprava a jedlo',
-    defaultAmount: 4.99,
-    cancelUrl: 'https://wolt.com/sk/me/wolt-plus',
-    cancelSteps: [
-      'Otvor aplikáciu Wolt alebo web wolt.com.',
-      'Prejdi do Profil → Wolt+.',
-      'Ťukni na Spravovať členstvo → Zrušiť členstvo.',
-    ],
-  },
-  {
-    name: 'Bolt Plus',
-    category: 'Doprava a jedlo',
-    defaultAmount: 4.99,
-    cancelUrl: 'https://bolt.eu',
-    cancelSteps: [
-      'Otvor aplikáciu Bolt v telefóne.',
-      'V ľavom hornom menu ťukni na Bolt Plus.',
-      'Prejdi nadol na Spravovať predplatné a zvoľ Zrušiť.',
-    ],
-  },
-  {
-    name: 'Radosť / O2 Paušál',
-    category: 'Telekomunikácie',
-    defaultAmount: 15.0,
-    cancelUrl: 'https://www.radost.digital',
-    cancelSteps: [
-      'Otvor aplikáciu Radosť (alebo Moje O2).',
-      'Prejdi do sekcie Môj program / Platby.',
-      'Vypni automatickú obnovu balíka alebo zmeň program.',
-    ],
-  },
-  {
-    name: 'ChatGPT Plus',
-    category: 'AI a práca',
-    defaultAmount: 22.0,
-    cancelUrl: 'https://chatgpt.com/#settings/Subscription',
-    cancelSteps: [
-      'Otvor chatgpt.com a klikni na svoj profil vľavo dole.',
-      'Vyber Nastavenia (Settings) → Predplatné (Subscription).',
-      'Klikni na Spravovať (Manage) → Zrušiť plán.',
-    ],
-  },
-];
+
+    
+    
 
 export default function KludnyUcetApp() {
   const [user, setUser] = useState<any>(null);
@@ -296,13 +143,15 @@ export default function KludnyUcetApp() {
     await supabase.auth.signOut();
   };
 
-  const selectTemplate = (tpl: ServiceTemplate) => {
+    const selectTemplate = (tpl: ServiceTemplate) => {
     setFormName(tpl.name);
     setFormCategory(tpl.category);
     setFormAmount(tpl.defaultAmount.toString());
+    if (tpl.defaultCycle) setFormCycle(tpl.defaultCycle);
     setFormCancelUrl(tpl.cancelUrl);
     setFormCancelSteps(tpl.cancelSteps);
   };
+
 
   const resetForm = () => {
     setEditingSubId(null);
@@ -472,25 +321,17 @@ export default function KludnyUcetApp() {
     };
   }, [subs]);
 
-  const fullCatalog = useMemo(() => {
-    const existingNames = new Set(SERVICE_CATALOG.map((item) => item.name.toLowerCase()));
-    const merged = [...SERVICE_CATALOG];
-    EXTRA_SK_TEMPLATES.forEach((item) => {
-      if (!existingNames.has(item.name.toLowerCase())) {
-        merged.push(item);
-      }
-    });
-    return merged;
-  }, []);
+  
 
-  const filteredCatalog = useMemo(() => {
-    if (!catalogSearch.trim()) return fullCatalog;
-    return fullCatalog.filter(
+    const filteredCatalog = useMemo(() => {
+    if (!catalogSearch.trim()) return SERVICE_CATALOG;
+    return SERVICE_CATALOG.filter(
       (item) =>
         item.name.toLowerCase().includes(catalogSearch.toLowerCase()) ||
         item.category.toLowerCase().includes(catalogSearch.toLowerCase())
     );
-  }, [catalogSearch, fullCatalog]);
+  }, [catalogSearch]);
+
 
   if (authLoading) {
     return (
