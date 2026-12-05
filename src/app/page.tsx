@@ -180,13 +180,15 @@ export default function KludnyUcetApp() {
       cancel_steps: formCancelSteps.length > 0 ? formCancelSteps : null,
     });
 
-    setSaving(false);
-    if (!error) {
+        setSaving(false);
+    if (error) {
+      alert('CHYBA: ' + error.message + ' | ' + (error.details || ''));
+    } else {
       resetForm();
       setShowAddModal(false);
       fetchSubscriptions();
     }
-  };
+
 
   const updateUsage = async (id: string, rating: 'high' | 'low' | 'unused') => {
     setSubs((prev) => prev.map((s) => (s.id === id ? { ...s, usage_rating: rating } : s)));
