@@ -20,6 +20,8 @@ import {
   ChevronRight,
   PauseCircle,
   PlayCircle,
+  Pencil,
+  CalendarPlus,
 } from 'lucide-react';
 
 interface Subscription {
@@ -40,6 +42,163 @@ interface Subscription {
   cancel_steps: string[] | null;
 }
 
+const EXTRA_SK_TEMPLATES: ServiceTemplate[] = [
+  {
+    name: 'Voyo',
+    category: 'Streaming',
+    defaultAmount: 5.99,
+    cancelUrl: 'https://voyo.markiza.sk/moj-ucet',
+    cancelSteps: [
+      'Prihlás sa na webe voyo.markiza.sk do svojho účtu.',
+      'Prejdi do sekcie Môj účet → Predplatné.',
+      'Klikni na Zrušiť predplatné a potvrď ukončenie.',
+    ],
+  },
+  {
+    name: 'Canal+',
+    category: 'Streaming',
+    defaultAmount: 7.49,
+    cancelUrl: 'https://www.canalplus.sk/moj-ucet',
+    cancelSteps: [
+      'Otvor web canalplus.sk a prihlás sa do profilu.',
+      'V časti Môj účet otvor správu predplatného.',
+      'Zvoľ Zrušiť automatické obnovovanie.',
+    ],
+  },
+  {
+    name: 'Max (HBO)',
+    category: 'Streaming',
+    defaultAmount: 7.99,
+    cancelUrl: 'https://auth.max.com/subscription',
+    cancelSteps: [
+      'Otvor max.com a prihlás sa do svojho účtu.',
+      'Klikni na ikonu profilu vpravo hore → Predplatné.',
+      'Vyber Zrušiť predplatné a potvrď.',
+    ],
+  },
+  {
+    name: 'SkyShowtime',
+    category: 'Streaming',
+    defaultAmount: 5.99,
+    cancelUrl: 'https://www.skyshowtime.com/sk/account',
+    cancelSteps: [
+      'Prihlás sa na skyshowtime.com.',
+      'Otvor Účet → Plány a platby.',
+      'Klikni na Zrušiť plán a dokonči potvrdenie.',
+    ],
+  },
+  {
+    name: 'Disney+',
+    category: 'Streaming',
+    defaultAmount: 8.99,
+    cancelUrl: 'https://www.disneyplus.com/account',
+    cancelSteps: [
+      'Prihlás sa cez prehliadač na disneyplus.com.',
+      'Klikni na svoj profil → Účet → Predplatné.',
+      'Zvoľ Zrušiť predplatné.',
+    ],
+  },
+  {
+    name: 'iCloud+',
+    category: 'Cloud',
+    defaultAmount: 2.99,
+    cancelUrl: 'https://support.apple.com/sk-sk/118428',
+    cancelSteps: [
+      'Na iPhone/iPade otvor Nastavenia → svoje meno (Apple ID) → iCloud.',
+      'Ťukni na Spravovať úložisko účtu → Zmeniť plán úložiska.',
+      'Vyber Možnosti zníženia plánu a zvoľ bezplatných 5 GB.',
+    ],
+  },
+  {
+    name: 'Google One',
+    category: 'Cloud',
+    defaultAmount: 1.99,
+    cancelUrl: 'https://one.google.com/settings',
+    cancelSteps: [
+      'Otvor one.google.com/settings.',
+      'Rozbaľ položku Zrušiť členstvo.',
+      'Klikni na Zrušiť členstvo a potvrď.',
+    ],
+  },
+  {
+    name: 'PlayStation Plus',
+    category: 'Hry',
+    defaultAmount: 8.99,
+    cancelUrl: 'https://www.playstation.com/acct/management',
+    cancelSteps: [
+      'Prihlás sa do svojho účtu PlayStation Network cez web alebo konzolu.',
+      'Prejdi do časti Predplatné (Subscriptions).',
+      'Pri PlayStation Plus vyber Zrušiť predplatné (Cancel Subscription).',
+    ],
+  },
+  {
+    name: 'Xbox Game Pass',
+    category: 'Hry',
+    defaultAmount: 10.99,
+    cancelUrl: 'https://account.microsoft.com/services',
+    cancelSteps: [
+      'Prihlás sa na account.microsoft.com/services.',
+      'Pri Xbox Game Pass klikni na Spravovať (Manage).',
+      'Zvoľ Zrušiť predplatné (Cancel subscription).',
+    ],
+  },
+  {
+    name: 'AlzaPlus+',
+    category: 'Nákupy',
+    defaultAmount: 1.0,
+    cancelUrl: 'https://www.alza.sk/moje-alza/alzaplus',
+    cancelSteps: [
+      'Prihlás sa na alza.sk do sekcie Moja Alza → AlzaPlus+.',
+      'Klikni na Nastavenie členstva.',
+      'Zruš automatické predlžovanie členstva.',
+    ],
+  },
+  {
+    name: 'Wolt+',
+    category: 'Doprava a jedlo',
+    defaultAmount: 4.99,
+    cancelUrl: 'https://wolt.com/sk/me/wolt-plus',
+    cancelSteps: [
+      'Otvor aplikáciu Wolt alebo web wolt.com.',
+      'Prejdi do Profil → Wolt+.',
+      'Ťukni na Spravovať členstvo → Zrušiť členstvo.',
+    ],
+  },
+  {
+    name: 'Bolt Plus',
+    category: 'Doprava a jedlo',
+    defaultAmount: 4.99,
+    cancelUrl: 'https://bolt.eu',
+    cancelSteps: [
+      'Otvor aplikáciu Bolt v telefóne.',
+      'V ľavom hornom menu ťukni na Bolt Plus.',
+      'Prejdi nadol na Spravovať predplatné a zvoľ Zrušiť.',
+    ],
+  },
+  {
+    name: 'Radosť / O2 Paušál',
+    category: 'Telekomunikácie',
+    defaultAmount: 15.0,
+    cancelUrl: 'https://www.radost.digital',
+    cancelSteps: [
+      'Otvor aplikáciu Radosť (alebo Moje O2).',
+      'Prejdi do sekcie Môj program / Platby.',
+      'Vypni automatickú obnovu balíka alebo zmeň program.',
+    ],
+  },
+  {
+    name: 'ChatGPT Plus',
+    category: 'AI a práca',
+    defaultAmount: 22.0,
+    cancelUrl: 'https://chatgpt.com/#settings/Subscription',
+    cancelSteps: [
+      'Otvor chatgpt.com a klikni na svoj profil vľavo dole.',
+      'Vyber Nastavenia (Settings) → Predplatné (Subscription).',
+      'Klikni na Spravovať (Manage) → Zrušiť plán.',
+    ],
+  },
+];
+
 export default function KludnyUcetApp() {
   const [user, setUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -54,12 +213,13 @@ export default function KludnyUcetApp() {
   const [filterMember, setFilterMember] = useState<string>('Všetci');
   const [filterStatus, setFilterStatus] = useState<'active' | 'all'>('active');
 
-  // Modály
+  // Modály a stav úpravy
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingSubId, setEditingSubId] = useState<string | null>(null);
   const [selectedCancelSub, setSelectedCancelSub] = useState<Subscription | null>(null);
   const [catalogSearch, setCatalogSearch] = useState('');
 
-  // Formulár pridania
+  // Formulár pridania / úpravy
   const [formName, setFormName] = useState('');
   const [formCategory, setFormCategory] = useState('Streaming');
   const [formAmount, setFormAmount] = useState('');
@@ -82,7 +242,9 @@ export default function KludnyUcetApp() {
       setAuthLoading(false);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
 
@@ -143,6 +305,7 @@ export default function KludnyUcetApp() {
   };
 
   const resetForm = () => {
+    setEditingSubId(null);
     setFormName('');
     setFormCategory('Streaming');
     setFormAmount('');
@@ -158,13 +321,29 @@ export default function KludnyUcetApp() {
     setCatalogSearch('');
   };
 
-  const handleAddSubscription = async (e: React.FormEvent) => {
+  const openEditModal = (sub: Subscription) => {
+    setEditingSubId(sub.id);
+    setFormName(sub.name);
+    setFormCategory(sub.category || 'Streaming');
+    setFormAmount(String(sub.amount));
+    setFormCycle(sub.billing_cycle);
+    setFormNextDate(sub.next_billing_date);
+    setFormIsTrial(sub.is_trial);
+    setFormMember(sub.member_name || 'Ja');
+    setFormNote(sub.account_note || '');
+    setFormCancelUrl(sub.cancel_url || '');
+    setFormCancelSteps(sub.cancel_steps || []);
+    setCatalogSearch('');
+    setShowAddModal(true);
+  };
+
+  const handleSaveSubscription = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !formName || !formAmount) return;
 
     setSaving(true);
-    const { error } = await supabase.from('subscriptions').insert({
-      user_id: user.id,
+
+    const payload = {
       name: formName.trim(),
       category: formCategory,
       amount: parseFloat(formAmount.replace(',', '.')),
@@ -172,15 +351,22 @@ export default function KludnyUcetApp() {
       billing_cycle: formCycle,
       next_billing_date: formNextDate,
       is_trial: formIsTrial,
-      status: 'active',
-      usage_rating: 'high',
       member_name: formMember.trim() || 'Ja',
       account_note: formNote.trim() || null,
       cancel_url: formCancelUrl.trim() || null,
       cancel_steps: formCancelSteps.length > 0 ? formCancelSteps : null,
-    });
+    };
 
-        setSaving(false);
+    const { error } = editingSubId
+      ? await supabase.from('subscriptions').update(payload).eq('id', editingSubId)
+      : await supabase.from('subscriptions').insert({
+          ...payload,
+          user_id: user.id,
+          status: 'active',
+          usage_rating: 'high',
+        });
+
+    setSaving(false);
     if (error) {
       alert('CHYBA: ' + error.message + ' | ' + (error.details || ''));
     } else {
@@ -188,7 +374,7 @@ export default function KludnyUcetApp() {
       setShowAddModal(false);
       fetchSubscriptions();
     }
-};
+  };
 
   const updateUsage = async (id: string, rating: 'high' | 'low' | 'unused') => {
     setSubs((prev) => prev.map((s) => (s.id === id ? { ...s, usage_rating: rating } : s)));
@@ -215,6 +401,28 @@ export default function KludnyUcetApp() {
     return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
   };
 
+  const getGoogleCalendarUrl = (sub: Subscription) => {
+    const reminderDate = new Date(sub.next_billing_date + 'T09:00:00');
+    reminderDate.setDate(reminderDate.getDate() - 1);
+    const yyyy = reminderDate.getFullYear();
+    const mm = String(reminderDate.getMonth() + 1).padStart(2, '0');
+    const dd = String(reminderDate.getDate()).padStart(2, '0');
+    const dateToken = `${yyyy}${mm}${dd}`;
+
+    const title = encodeURIComponent(
+      sub.is_trial
+        ? `⚠️ Zrušiť Trial: ${sub.name} (${Number(sub.amount).toFixed(2)} €)`
+        : `💳 Platba predplatného: ${sub.name} (${Number(sub.amount).toFixed(2)} €)`
+    );
+    const details = encodeURIComponent(
+      `Služba: ${sub.name}\nSuma: ${Number(sub.amount).toFixed(2)} €\nDátum strhnutia: ${
+        sub.next_billing_date
+      }\nČlen: ${sub.member_name}\n${sub.cancel_url ? `Odkaz na zrušenie: ${sub.cancel_url}` : ''}`
+    );
+
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dateToken}T090000/${dateToken}T093000&details=${details}`;
+  };
+
   const members = useMemo(() => {
     const set = new Set<string>(['Všetci']);
     subs.forEach((s) => {
@@ -231,10 +439,17 @@ export default function KludnyUcetApp() {
     });
   }, [subs, filterMember, filterStatus]);
 
+  const urgentSubs = useMemo(() => {
+    return subs.filter((s) => {
+      if (s.status !== 'active') return false;
+      const days = getDaysUntil(s.next_billing_date);
+      return days <= 3 || (s.is_trial && days <= 7);
+    });
+  }, [subs]);
+
   const stats = useMemo(() => {
     let monthlyTotal = 0;
     let potentialSavings = 0;
-    let urgentCount = 0;
 
     subs
       .filter((s) => s.status === 'active')
@@ -248,26 +463,34 @@ export default function KludnyUcetApp() {
         if (s.usage_rating === 'unused' || s.usage_rating === 'low') {
           potentialSavings += monthlyEq;
         }
-        const days = getDaysUntil(s.next_billing_date);
-        if (days <= 5 || s.is_trial) {
-          urgentCount++;
-        }
       });
 
     return {
       monthly: monthlyTotal,
       yearly: monthlyTotal * 12,
       savingsYearly: potentialSavings * 12,
-      urgentCount,
     };
   }, [subs]);
 
+  const fullCatalog = useMemo(() => {
+    const existingNames = new Set(SERVICE_CATALOG.map((item) => item.name.toLowerCase()));
+    const merged = [...SERVICE_CATALOG];
+    EXTRA_SK_TEMPLATES.forEach((item) => {
+      if (!existingNames.has(item.name.toLowerCase())) {
+        merged.push(item);
+      }
+    });
+    return merged;
+  }, []);
+
   const filteredCatalog = useMemo(() => {
-    if (!catalogSearch.trim()) return SERVICE_CATALOG;
-    return SERVICE_CATALOG.filter((item) =>
-      item.name.toLowerCase().includes(catalogSearch.toLowerCase())
+    if (!catalogSearch.trim()) return fullCatalog;
+    return fullCatalog.filter(
+      (item) =>
+        item.name.toLowerCase().includes(catalogSearch.toLowerCase()) ||
+        item.category.toLowerCase().includes(catalogSearch.toLowerCase())
     );
-  }, [catalogSearch]);
+  }, [catalogSearch, fullCatalog]);
 
   if (authLoading) {
     return (
@@ -384,6 +607,58 @@ export default function KludnyUcetApp() {
         </button>
       </header>
 
+      {/* Varovný banner pre blížiace sa platby / trial */}
+      {urgentSubs.length > 0 && (
+        <section className="mb-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
+          <div className="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            Pozor: Blíži sa platba alebo koniec trialu ({urgentSubs.length})
+          </div>
+          <div className="space-y-2">
+            {urgentSubs.map((u) => {
+              const d = getDaysUntil(u.next_billing_date);
+              return (
+                <div
+                  key={u.id}
+                  className="flex items-center justify-between gap-2 bg-zinc-950/70 px-3 py-2 rounded-xl border border-amber-500/20 text-xs"
+                >
+                  <div>
+                    <span className="font-semibold text-white">{u.name}</span>
+                    <span className="text-amber-300 ml-1.5">
+                      {d < 0
+                        ? '(po termíne)'
+                        : d === 0
+                        ? '(DNES!)'
+                        : `(o ${d} ${d === 1 ? 'deň' : d <= 4 ? 'dni' : 'dní'})`}
+                    </span>
+                    <div className="text-[11px] text-zinc-400">
+                      {Number(u.amount).toFixed(2)} € • {u.next_billing_date}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <a
+                      href={getGoogleCalendarUrl(u)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Pridať pripomienku do Google Kalendára"
+                      className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      onClick={() => setSelectedCancelSub(u)}
+                      className="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30 font-semibold text-[11px]"
+                    >
+                      Zrušiť
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Prehľadová karta */}
       <section className="bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/30 border border-zinc-800 rounded-2xl p-5 mb-5">
         <div className="flex justify-between items-start">
@@ -451,7 +726,10 @@ export default function KludnyUcetApp() {
             Pridaj si Netflix, Spotify, Voyo alebo skúšobnú verziu a my ťa včas upozorníme pred strhnutím platby.
           </p>
           <button
-            onClick={() => setShowAddModal(true)}
+            onClick={() => {
+              resetForm();
+              setShowAddModal(true);
+            }}
             className="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-semibold text-sm"
           >
             <Plus className="w-4 h-4" /> Pridať prvé predplatné
@@ -588,12 +866,32 @@ export default function KludnyUcetApp() {
 
                   <div className="flex items-center gap-1.5 ml-auto">
                     {sub.status === 'active' && (
-                      <button
-                        onClick={() => setSelectedCancelSub(sub)}
-                        className="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold flex items-center gap-1 transition"
-                      >
-                        Zrušiť <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
+                      <>
+                        <a
+                          href={getGoogleCalendarUrl(sub)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Pridať pripomienku do Google Kalendára"
+                          className="p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-emerald-400 transition"
+                        >
+                          <CalendarPlus className="w-4 h-4" />
+                        </a>
+
+                        <button
+                          onClick={() => openEditModal(sub)}
+                          title="Upraviť predplatné"
+                          className="p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white transition"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={() => setSelectedCancelSub(sub)}
+                          className="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold flex items-center gap-1 transition"
+                        >
+                          Zrušiť <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </>
                     )}
 
                     {sub.status !== 'active' && (
@@ -623,18 +921,23 @@ export default function KludnyUcetApp() {
 
       {/* Plávajúce tlačidlo Pridať */}
       <button
-        onClick={() => setShowAddModal(true)}
+        onClick={() => {
+          resetForm();
+          setShowAddModal(true);
+        }}
         className="fixed bottom-6 right-5 left-5 max-w-md mx-auto py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition z-30"
       >
         <Plus className="w-5 h-5" /> Pridať predplatné alebo skúšobnú verziu
       </button>
 
-      {/* MODÁL: PRIDAŤ PREDPLATNÉ */}
+      {/* MODÁL: PRIDAŤ / UPRAVIŤ PREDPLATNÉ */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="bg-zinc-900 border-t sm:border border-zinc-800 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-white">Nové predplatné</h2>
+              <h2 className="text-lg font-bold text-white">
+                {editingSubId ? 'Upraviť predplatné' : 'Nové predplatné'}
+              </h2>
               <button
                 onClick={() => {
                   setShowAddModal(false);
@@ -647,39 +950,41 @@ export default function KludnyUcetApp() {
             </div>
 
             {/* Rýchly výber z katalógu */}
-            <div className="mb-4">
-              <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                Rýchly výber služby (doplní cenu aj návod na zrušenie)
-              </label>
-              <div className="relative mb-2">
-                <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
-                <input
-                  type="text"
-                  value={catalogSearch}
-                  onChange={(e) => setCatalogSearch(e.target.value)}
-                  placeholder="Hľadať (napr. Netflix, Voyo, Spotify...)"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-emerald-500"
-                />
+            {!editingSubId && (
+              <div className="mb-4">
+                <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  Rýchly výber služby (doplní cenu aj návod na zrušenie)
+                </label>
+                <div className="relative mb-2">
+                  <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    value={catalogSearch}
+                    onChange={(e) => setCatalogSearch(e.target.value)}
+                    placeholder="Hľadať (napr. Voyo, Netflix, iCloud, AlzaPlus...)"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+                <div className="flex gap-1.5 overflow-x-auto pb-1.5">
+                  {filteredCatalog.map((tpl) => (
+                    <button
+                      key={tpl.name}
+                      type="button"
+                      onClick={() => selectTemplate(tpl)}
+                      className={`px-3 py-1.5 rounded-xl text-xs whitespace-nowrap border transition ${
+                        formName === tpl.name
+                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold'
+                          : 'bg-zinc-950 border-zinc-800 text-zinc-300'
+                      }`}
+                    >
+                      {tpl.name} ({tpl.defaultAmount} €)
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1.5">
-                {filteredCatalog.map((tpl) => (
-                  <button
-                    key={tpl.name}
-                    type="button"
-                    onClick={() => selectTemplate(tpl)}
-                    className={`px-3 py-1.5 rounded-xl text-xs whitespace-nowrap border transition ${
-                      formName === tpl.name
-                        ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold'
-                        : 'bg-zinc-950 border-zinc-800 text-zinc-300'
-                    }`}
-                  >
-                    {tpl.name} ({tpl.defaultAmount} €)
-                  </button>
-                ))}
-              </div>
-            </div>
+            )}
 
-            <form onSubmit={handleAddSubscription} className="space-y-3.5">
+            <form onSubmit={handleSaveSubscription} className="space-y-3.5">
               <div>
                 <label className="block text-xs text-zinc-400 mb-1">Názov služby *</label>
                 <input
@@ -687,7 +992,7 @@ export default function KludnyUcetApp() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  placeholder="napr. Netflix, O2 Paušál, Antivírus..."
+                  placeholder="napr. Netflix, Voyo, Radosť paušál..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
@@ -781,7 +1086,11 @@ export default function KludnyUcetApp() {
                 disabled={saving}
                 className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition disabled:opacity-50"
               >
-                {saving ? 'Ukladám...' : 'Uložiť predplatné'}
+                {saving
+                  ? 'Ukladám...'
+                  : editingSubId
+                  ? 'Uložiť zmeny'
+                  : 'Uložiť predplatné'}
               </button>
             </form>
           </div>
