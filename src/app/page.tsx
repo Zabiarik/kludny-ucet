@@ -664,6 +664,13 @@ export default function KludnyUcetApp() {
                 text: 'text-teal-400',
                 border: 'border-l-4 border-l-teal-500',
               },
+               Cloud: {
+                icon: '☁️',
+                badge: 'bg-blue-400/15 border-blue-400/30',
+                text: 'text-blue-300',
+                border: 'border-l-4 border-l-blue-400',
+              },
+                          
             };
 
             const style = categoryStyles[categoryName] || {
@@ -984,6 +991,7 @@ export default function KludnyUcetApp() {
                   <option value="Fitness a zdravie">Fitness a zdravie</option>
                   <option value="Banka a financie">Banka a financie</option>
                   <option value="Vzdelávanie">Vzdelávanie</option>
+                  <option value="Cloud">Cloud</option>
                   
                   <option value="Iné">Iné</option>
                 </select>
