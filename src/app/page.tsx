@@ -795,10 +795,14 @@ export default function KludnyUcetApp() {
               </div>
             );
           })}
+        </div>
+      )}
+      
+          
         
       
                       
-                        
+
       
 
       {/* Plávajúce tlačidlo Pridať */}
@@ -1043,7 +1047,7 @@ export default function KludnyUcetApp() {
             </div>
           </div>
         </div>
-       </div>
+       
       )}
     </div>
     );
