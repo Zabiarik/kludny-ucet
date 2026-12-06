@@ -779,20 +779,24 @@ export default function KludnyUcetApp() {
                       </button>
                     )}
 
-                    <button
+                                        <button
                       onClick={() => deleteSubscription(sub.id)}
                       title="Vymazať zo zoznamu"
                       className="p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-red-400 transition"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
+                  </div>
+                </div>
+              </div>
+                    );
                   })}
                 </div>
               </div>
-            </div>
             );
           })}
         </div>
+      
                       
                         
       
