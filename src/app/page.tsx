@@ -1043,6 +1043,7 @@ export default function KludnyUcetApp() {
             </div>
           </div>
         </div>
+       </div>
       )}
     </div>
     );
