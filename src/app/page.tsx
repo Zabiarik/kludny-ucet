@@ -589,7 +589,7 @@ export default function KludnyUcetApp() {
             const categoryMonthlyTotal = items.reduce((sum, item) => {
               if (item.status === 'cancelled') return sum;
               if (item.billing_cycle === 'yearly') return sum + item.amount / 12;
-              if (item.billing_cycle === 'quarterly') return sum + item.amount / 3;
+            
               if (item.billing_cycle === 'weekly') return sum + (item.amount * 52) / 12;
               return sum + item.amount;
             }, 0);
