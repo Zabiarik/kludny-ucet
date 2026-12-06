@@ -795,7 +795,7 @@ export default function KludnyUcetApp() {
               </div>
             );
           })}
-        </div>
+        
       
                       
                         
@@ -1045,5 +1045,6 @@ export default function KludnyUcetApp() {
         </div>
       )}
     </div>
+      </div>
   );
 }
