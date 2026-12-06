@@ -627,7 +627,6 @@ export default function KludnyUcetApp() {
                         }`}
                       >
                         
-              >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
