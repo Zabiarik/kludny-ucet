@@ -968,13 +968,13 @@ export default function KludnyUcetApp() {
       )}
       
           
-          {/* Banner na dobrovoľnú podporu */}
+                {/* Banner na dobrovoľnú podporu a spätnú väzbu */}
       <section className="mt-8 mb-24 bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4 text-center">
         <p className="text-xs font-semibold text-zinc-200">
           Pomáha ti Kľudný Účet udržať prehľad vo výdavkoch? ☕
         </p>
         <p className="text-[11px] text-zinc-400 mt-1">
-          Aplikácia je zadarmo a bez reklám. Budem vďačný za dobrovoľný príspevok na kávu a ďalší vývoj.
+          Aplikácia je zadarmo a bez reklám. Budem vďačný za dobrovoľný príspevok alebo nápad na vylepšenie.
         </p>
 
         <div className="grid grid-cols-2 gap-2.5 mt-3.5">
@@ -998,8 +998,16 @@ export default function KludnyUcetApp() {
             <span>PayPal</span>
           </a>
         </div>
+
+        <a
+          href="mailto:palicko73@gmail.com?subject=K%C4%BEudn%C3%BD%20%C3%9A%C4%8Det%20%E2%80%93%20N%C3%A1pad%20%2F%20Sp%C3%A4tn%C3%A1%20v%C3%A4zba"
+          className="mt-2.5 w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-950/80 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium text-xs transition"
+        >
+          <span>💡</span>
+          <span>Poslať nápad / spätnú väzbu</span>
+        </a>
       </section>
-      
+
       
                       
 
