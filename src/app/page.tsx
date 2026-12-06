@@ -578,20 +578,55 @@ export default function KludnyUcetApp() {
         </div>
       ) : (
         <div className="space-y-3">
-          {filteredSubs.map((sub) => {
-            const days = getDaysUntil(sub.next_billing_date);
-            const isUrgent = sub.status === 'active' && (days <= 3 || sub.is_trial);
+                    {Object.entries(
+            filteredSubs.reduce<Record<string, typeof filteredSubs>>((acc, item) => {
+              const cat = item.category || 'Ostatné';
+              if (!acc[cat]) acc[cat] = [];
+              acc[cat].push(item);
+              return acc;
+            }, {})
+          ).map(([categoryName, items]) => {
+            const categoryMonthlyTotal = items.reduce((sum, item) => {
+              if (item.status === 'cancelled') return sum;
+              if (item.billing_cycle === 'yearly') return sum + item.amount / 12;
+              if (item.billing_cycle === 'quarterly') return sum + item.amount / 3;
+              if (item.billing_cycle === 'weekly') return sum + (item.amount * 52) / 12;
+              return sum + item.amount;
+            }, 0);
 
             return (
-              <div
-                key={sub.id}
-                className={`rounded-2xl p-4 border transition ${
-                  sub.status === 'cancelled'
-                    ? 'bg-zinc-900/30 border-zinc-800/50 opacity-60'
-                    : isUrgent
-                    ? 'bg-zinc-900 border-amber-500/40'
-                    : 'bg-zinc-900 border-zinc-800'
-                }`}
+              <div key={categoryName} className="space-y-2.5 pt-2">
+                <div className="flex items-center justify-between px-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                      {categoryName}
+                    </span>
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
+                      {items.length}
+                    </span>
+                  </div>
+                  <span className="text-xs font-semibold text-zinc-300">
+                    {categoryMonthlyTotal.toFixed(2)} € / mes.
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {items.map((sub) => {
+                    const days = getDaysUntil(sub.next_billing_date);
+                    const isUrgent = sub.status === 'active' && (days <= 3 || sub.is_trial);
+
+                    return (
+                      <div
+                        key={sub.id}
+                        className={`rounded-2xl p-4 border transition ${
+                          sub.status === 'cancelled'
+                            ? 'bg-zinc-900/30 border-zinc-800/50 opacity-60'
+                            : isUrgent
+                            ? 'bg-zinc-900 border-amber-500/40'
+                            : 'bg-zinc-900 border-zinc-800'
+                        }`}
+                      >
+                        
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -758,6 +793,11 @@ export default function KludnyUcetApp() {
             );
           })}
         </div>
+                              </div>
+              </div>
+            );
+          })}
+          
       )}
 
       {/* Plávajúce tlačidlo Pridať */}
