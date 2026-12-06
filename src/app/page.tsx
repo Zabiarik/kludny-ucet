@@ -882,7 +882,26 @@ export default function KludnyUcetApp() {
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
-
+              <div>
+                <label className="block text-xs text-zinc-400 mb-1">Kategória</label>
+                <select
+                  value={formCategory}
+                  onChange={(e) => setFormCategory(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="Streaming">Streaming</option>
+                  <option value="Hudba">Hudba</option>
+                  <option value="Mobil a internet">Mobil a internet</option>
+                  <option value="Bývanie a energie">Bývanie a energie</option>
+                  <option value="Poistenie">Poistenie</option>
+                  <option value="Softvér a AI">Softvér a AI</option>
+                  <option value="Hry a zábava">Hry a zábava</option>
+                  <option value="Doprava a auto">Doprava a auto</option>
+                  <option value="Fitness a zdravie">Fitness a zdravie</option>
+                  <option value="Iné">Iné</option>
+                </select>
+              </div>
+      
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs text-zinc-400 mb-1">Suma (€) *</label>
