@@ -968,7 +968,38 @@ export default function KludnyUcetApp() {
       )}
       
           
-        
+          {/* Banner na dobrovoľnú podporu */}
+      <section className="mt-8 mb-24 bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4 text-center">
+        <p className="text-xs font-semibold text-zinc-200">
+          Pomáha ti Kľudný Účet udržať prehľad vo výdavkoch? ☕
+        </p>
+        <p className="text-[11px] text-zinc-400 mt-1">
+          Aplikácia je zadarmo a bez reklám. Budem vďačný za dobrovoľný príspevok na kávu a ďalší vývoj.
+        </p>
+
+        <div className="grid grid-cols-2 gap-2.5 mt-3.5">
+          <a
+            href="https://buymeacoffee.com/zabco73"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition"
+          >
+            <span>☕</span>
+            <span>Kúp mi kávu</span>
+          </a>
+
+          <a
+            href="https://www.paypal.me/palicko73"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 font-semibold text-xs transition"
+          >
+            <span>💙</span>
+            <span>PayPal</span>
+          </a>
+        </div>
+      </section>
+      
       
                       
 
