@@ -594,23 +594,106 @@ export default function KludnyUcetApp() {
               return sum + item.amount;
             }, 0);
 
+                        const categoryStyles: Record<
+              string,
+              { icon: string; badge: string; text: string; border: string }
+            > = {
+              Streaming: {
+                icon: '🎬',
+                badge: 'bg-purple-500/15 border-purple-500/30',
+                text: 'text-purple-400',
+                border: 'border-l-4 border-l-purple-500',
+              },
+              Hudba: {
+                icon: '🎵',
+                badge: 'bg-pink-500/15 border-pink-500/30',
+                text: 'text-pink-400',
+                border: 'border-l-4 border-l-pink-500',
+              },
+              'Mobil a internet': {
+                icon: '📱',
+                badge: 'bg-sky-500/15 border-sky-500/30',
+                text: 'text-sky-400',
+                border: 'border-l-4 border-l-sky-500',
+              },
+              'Bývanie a energie': {
+                icon: '🏠',
+                badge: 'bg-emerald-500/15 border-emerald-500/30',
+                text: 'text-emerald-400',
+                border: 'border-l-4 border-l-emerald-500',
+              },
+              Poistenie: {
+                icon: '🛡️',
+                badge: 'bg-blue-500/15 border-blue-500/30',
+                text: 'text-blue-400',
+                border: 'border-l-4 border-l-blue-500',
+              },
+              'Softvér a AI': {
+                icon: '🤖',
+                badge: 'bg-cyan-500/15 border-cyan-500/30',
+                text: 'text-cyan-400',
+                border: 'border-l-4 border-l-cyan-500',
+              },
+              'Hry a zábava': {
+                icon: '🎮',
+                badge: 'bg-indigo-500/15 border-indigo-500/30',
+                text: 'text-indigo-400',
+                border: 'border-l-4 border-l-indigo-500',
+              },
+              'Doprava a auto': {
+                icon: '🚗',
+                badge: 'bg-orange-500/15 border-orange-500/30',
+                text: 'text-orange-400',
+                border: 'border-l-4 border-l-orange-500',
+              },
+              'Fitness a zdravie': {
+                icon: '💪',
+                badge: 'bg-rose-500/15 border-rose-500/30',
+                text: 'text-rose-400',
+                border: 'border-l-4 border-l-rose-500',
+              },
+              'Banka a financie': {
+                icon: '🏦',
+                badge: 'bg-amber-500/15 border-amber-500/30',
+                text: 'text-amber-400',
+                border: 'border-l-4 border-l-amber-500',
+              },
+              Vzdelávanie: {
+                icon: '📚',
+                badge: 'bg-teal-500/15 border-teal-500/30',
+                text: 'text-teal-400',
+                border: 'border-l-4 border-l-teal-500',
+              },
+            };
+
+            const style = categoryStyles[categoryName] || {
+              icon: '📦',
+              badge: 'bg-zinc-800/80 border-zinc-700',
+              text: 'text-zinc-300',
+              border: 'border-l-4 border-l-zinc-500',
+            };
+
             return (
-              <div key={categoryName} className="space-y-2.5 pt-2">
-                <div className="flex items-center justify-between px-1">
+              <div key={categoryName} className="space-y-2.5 pt-3">
+                <div
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${style.badge}`}
+                >
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    <span className="text-base">{style.icon}</span>
+                    <span className={`text-xs font-bold uppercase tracking-wider ${style.text}`}>
                       {categoryName}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-950/60 text-zinc-300">
                       {items.length}
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-zinc-300">
+                  <span className={`text-xs font-bold ${style.text}`}>
                     {categoryMonthlyTotal.toFixed(2)} € / mes.
                   </span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5 pl-1">
+                  
                   {items.map((sub) => {
                     const days = getDaysUntil(sub.next_billing_date);
                     const isUrgent = sub.status === 'active' && (days <= 3 || sub.is_trial);
@@ -623,7 +706,8 @@ export default function KludnyUcetApp() {
                             ? 'bg-zinc-900/30 border-zinc-800/50 opacity-60'
                             : isUrgent
                             ? 'bg-zinc-900 border-amber-500/40'
-                            : 'bg-zinc-900 border-zinc-800'
+                            : `bg-zinc-900 border-zinc-800 ${style.border}`
+                          
                         }`}
                       >
                         
