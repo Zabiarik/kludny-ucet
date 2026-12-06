@@ -789,15 +789,13 @@ export default function KludnyUcetApp() {
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
-                              </div>
+                              })}
+                </div>
               </div>
             );
           })}
-          
-      )}
+        </div>
+      
 
       {/* Plávajúce tlačidlo Pridať */}
       <button
