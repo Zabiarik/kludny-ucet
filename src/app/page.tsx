@@ -515,7 +515,85 @@ export default function KludnyUcetApp() {
             <p className="text-base font-bold text-zinc-200 mt-0.5">{stats.yearly.toFixed(2)} €</p>
           </div>
         </div>
+        {/* Farebný rozklad rozpočtu podľa kategórií */}
+        {(() => {
+          const activeFiltered = filteredSubs.filter((s) => s.status !== 'cancelled');
+          if (activeFiltered.length === 0) return null;
 
+          const barColors: Record<string, { bar: string; icon: string }> = {
+            Streaming: { bar: 'bg-purple-500', icon: '🎬' },
+            Hudba: { bar: 'bg-pink-500', icon: '🎵' },
+            'Mobil a internet': { bar: 'bg-sky-500', icon: '📱' },
+            'Bývanie a energie': { bar: 'bg-emerald-500', icon: '🏠' },
+            Poistenie: { bar: 'bg-blue-500', icon: '🛡️' },
+            'Softvér a AI': { bar: 'bg-cyan-500', icon: '🤖' },
+            'Hry a zábava': { bar: 'bg-indigo-500', icon: '🎮' },
+            'Doprava a auto': { bar: 'bg-orange-500', icon: '🚗' },
+            'Fitness a zdravie': { bar: 'bg-rose-500', icon: '💪' },
+            'Banka a financie': { bar: 'bg-amber-500', icon: '🏦' },
+            Vzdelávanie: { bar: 'bg-teal-500', icon: '📚' },
+            Cloud: { bar: 'bg-blue-400', icon: '☁️' },
+          };
+
+          const grouped = activeFiltered.reduce<Record<string, number>>((acc, item) => {
+            const cat = item.category || 'Iné';
+            const monthly =
+              item.billing_cycle === 'yearly'
+                ? item.amount / 12
+                : item.billing_cycle === 'weekly'
+                ? (item.amount * 52) / 12
+                : item.amount;
+            acc[cat] = (acc[cat] || 0) + monthly;
+            return acc;
+          }, {});
+
+          const sorted = Object.entries(grouped).sort((a, b) => b[1] - a[1]);
+          const total = sorted.reduce((sum, [, val]) => sum + val, 0);
+          if (total <= 0) return null;
+
+          return (
+            <div className="mt-4 pt-3.5 border-t border-zinc-800/80 space-y-2.5">
+              {/* Viacfarebný pruh */}
+              <div className="h-2.5 w-full rounded-full bg-zinc-800 overflow-hidden flex gap-0.5">
+                {sorted.map(([cat, val]) => {
+                  const pct = (val / total) * 100;
+                  const color = barColors[cat]?.bar || 'bg-zinc-500';
+                  return (
+                    <div
+                      key={cat}
+                      style={{ width: `${pct}%` }}
+                      className={`${color} h-full transition-all duration-300`}
+                      title={`${cat}: ${val.toFixed(2)} € (${pct.toFixed(0)} %)`}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Prehľadová legenda */}
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {sorted.map(([cat, val]) => {
+                  const pct = Math.round((val / total) * 100);
+                  const style = barColors[cat] || { bar: 'bg-zinc-500', icon: '📦' };
+                  return (
+                    <div
+                      key={cat}
+                      className="flex items-center gap-1.5 text-[11px] bg-zinc-950/70 border border-zinc-800/90 px-2 py-1 rounded-lg"
+                    >
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${style.bar}`} />
+                      <span className="text-zinc-300 font-medium">
+                        {style.icon} {cat}
+                      </span>
+                      <span className="text-zinc-400 font-semibold">
+                        {val.toFixed(2)} € ({pct}%)
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
+        
         {stats.savingsYearly > 0 && (
           <div className="mt-4 pt-3.5 border-t border-zinc-800/80 flex items-center justify-between text-xs">
             <span className="text-amber-400 flex items-center gap-1.5 font-medium">
