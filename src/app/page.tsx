@@ -898,6 +898,9 @@ export default function KludnyUcetApp() {
                   <option value="Hry a zábava">Hry a zábava</option>
                   <option value="Doprava a auto">Doprava a auto</option>
                   <option value="Fitness a zdravie">Fitness a zdravie</option>
+                  <option value="Banka a financie">Banka a financie</option>
+                  <option value="Vzdelávanie">Vzdelávanie</option>
+                  
                   <option value="Iné">Iné</option>
                 </select>
               </div>
