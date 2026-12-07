@@ -836,7 +836,7 @@ export default function KludnyUcetApp() {
               return sum + item.amount;
             }, 0);
 
-                        const categoryStyles: Record<
+                                    const categoryStyles: Record<
               string,
               { icon: string; badge: string; text: string; border: string }
             > = {
@@ -864,35 +864,17 @@ export default function KludnyUcetApp() {
                 text: 'text-emerald-400',
                 border: 'border-l-4 border-l-emerald-500',
               },
-              Poistenie: {
+              'Poistky a financie': {
                 icon: '🛡️',
                 badge: 'bg-blue-500/15 border-blue-500/30',
                 text: 'text-blue-400',
                 border: 'border-l-4 border-l-blue-500',
               },
-              'Softvér a AI': {
-                icon: '🤖',
-                badge: 'bg-cyan-500/15 border-cyan-500/30',
-                text: 'text-cyan-400',
-                border: 'border-l-4 border-l-cyan-500',
-              },
-              'Hry a zábava': {
-                icon: '🎮',
-                badge: 'bg-indigo-500/15 border-indigo-500/30',
-                text: 'text-indigo-400',
-                border: 'border-l-4 border-l-indigo-500',
-              },
-              'Doprava a auto': {
-                icon: '🚗',
-                badge: 'bg-orange-500/15 border-orange-500/30',
-                text: 'text-orange-400',
-                border: 'border-l-4 border-l-orange-500',
-              },
-              'Fitness a zdravie': {
-                icon: '💪',
-                badge: 'bg-rose-500/15 border-rose-500/30',
-                text: 'text-rose-400',
-                border: 'border-l-4 border-l-rose-500',
+              Poistenie: {
+                icon: '🛡️',
+                badge: 'bg-blue-500/15 border-blue-500/30',
+                text: 'text-blue-400',
+                border: 'border-l-4 border-l-blue-500',
               },
               'Banka a financie': {
                 icon: '🏦',
@@ -900,20 +882,62 @@ export default function KludnyUcetApp() {
                 text: 'text-amber-400',
                 border: 'border-l-4 border-l-amber-500',
               },
+              'Cloud a AI': {
+                icon: '🤖',
+                badge: 'bg-cyan-500/15 border-cyan-500/30',
+                text: 'text-cyan-400',
+                border: 'border-l-4 border-l-cyan-500',
+              },
+              'Softvér a AI': {
+                icon: '🤖',
+                badge: 'bg-cyan-500/15 border-cyan-500/30',
+                text: 'text-cyan-400',
+                border: 'border-l-4 border-l-cyan-500',
+              },
+              Cloud: {
+                icon: '☁️',
+                badge: 'bg-blue-400/15 border-blue-400/30',
+                text: 'text-blue-300',
+                border: 'border-l-4 border-l-blue-400',
+              },
+              'Auto a doprava': {
+                icon: '🚗',
+                badge: 'bg-orange-500/15 border-orange-500/30',
+                text: 'text-orange-400',
+                border: 'border-l-4 border-l-orange-500',
+              },
+              'Doprava a auto': {
+                icon: '🚗',
+                badge: 'bg-orange-500/15 border-orange-500/30',
+                text: 'text-orange-400',
+                border: 'border-l-4 border-l-orange-500',
+              },
+              'Rodina a zdravie': {
+                icon: '💪',
+                badge: 'bg-rose-500/15 border-rose-500/30',
+                text: 'text-rose-400',
+                border: 'border-l-4 border-l-rose-500',
+              },
+              'Fitness a zdravie': {
+                icon: '💪',
+                badge: 'bg-rose-500/15 border-rose-500/30',
+                text: 'text-rose-400',
+                border: 'border-l-4 border-l-rose-500',
+              },
+              'Hry a zábava': {
+                icon: '🎮',
+                badge: 'bg-indigo-500/15 border-indigo-500/30',
+                text: 'text-indigo-400',
+                border: 'border-l-4 border-l-indigo-500',
+              },
               Vzdelávanie: {
                 icon: '📚',
                 badge: 'bg-teal-500/15 border-teal-500/30',
                 text: 'text-teal-400',
                 border: 'border-l-4 border-l-teal-500',
               },
-               Cloud: {
-                icon: '☁️',
-                badge: 'bg-blue-400/15 border-blue-400/30',
-                text: 'text-blue-300',
-                border: 'border-l-4 border-l-blue-400',
-              },
-                          
             };
+          
 
             const style = categoryStyles[categoryName] || {
               icon: '📦',
