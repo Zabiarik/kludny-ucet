@@ -106,6 +106,30 @@ export default function KludnyUcetApp() {
     }
   }, [user]);
 
+    const getNextFutureDate = (dateStr: string, cycle: string) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const next = new Date(y, m - 1, d);
+    next.setHours(0, 0, 0, 0);
+
+    while (next < today) {
+      if (cycle === 'yearly') {
+        next.setFullYear(next.getFullYear() + 1);
+      } else if (cycle === 'weekly') {
+        next.setDate(next.getDate() + 7);
+      } else {
+        next.setMonth(next.getMonth() + 1);
+      }
+    }
+
+    const yyyy = next.getFullYear();
+    const mm = String(next.getMonth() + 1).padStart(2, '0');
+    const dd = String(next.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   const fetchSubscriptions = async () => {
     setLoadingSubs(true);
     const { data, error } = await supabase
@@ -114,10 +138,45 @@ export default function KludnyUcetApp() {
       .order('next_billing_date', { ascending: true });
 
     if (!error && data) {
-      setSubs(data as Subscription[]);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const updatedSubs = await Promise.all(
+        (data as Subscription[]).map(async (sub) => {
+          if (sub.status === 'active' && sub.next_billing_date) {
+            const [y, m, d] = sub.next_billing_date.split('-').map(Number);
+            const currentBilling = new Date(y, m - 1, d);
+            currentBilling.setHours(0, 0, 0, 0);
+
+            if (currentBilling < today) {
+              const newDate = getNextFutureDate(sub.next_billing_date, sub.billing_cycle);
+              const nextTrialState = sub.is_trial ? false : sub.is_trial;
+
+              await supabase
+                .from('subscriptions')
+                .update({
+                  next_billing_date: newDate,
+                  is_trial: nextTrialState,
+                })
+                .eq('id', sub.id);
+
+              return {
+                ...sub,
+                next_billing_date: newDate,
+                is_trial: nextTrialState,
+              };
+            }
+          }
+          return sub;
+        })
+      );
+
+      updatedSubs.sort((a, b) => a.next_billing_date.localeCompare(b.next_billing_date));
+      setSubs(updatedSubs);
     }
     setLoadingSubs(false);
   };
+  
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
