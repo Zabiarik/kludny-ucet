@@ -82,7 +82,15 @@ export default function KludnyUcetApp() {
   const [formCancelUrl, setFormCancelUrl] = useState('');
   const [formCancelSteps, setFormCancelSteps] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
+  const [collapsedCategories, setCollapsedCategories] = useState<Record<string, boolean>>({});
 
+  const toggleCategory = (category: string) => {
+    setCollapsedCategories((prev) => ({
+      ...prev,
+      [category]: !prev[category],
+    }));
+  };
+  
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -817,10 +825,13 @@ export default function KludnyUcetApp() {
               border: 'border-l-4 border-l-zinc-500',
             };
 
+                        const isCollapsed = !!collapsedCategories[categoryName];
+
             return (
               <div key={categoryName} className="space-y-2.5 pt-3">
                 <div
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${style.badge}`}
+                  onClick={() => toggleCategory(categoryName)}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border cursor-pointer select-none active:scale-[0.99] transition ${style.badge}`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-base">{style.icon}</span>
@@ -831,14 +842,20 @@ export default function KludnyUcetApp() {
                       {items.length}
                     </span>
                   </div>
-                  <span className={`text-xs font-bold ${style.text}`}>
-                    {categoryMonthlyTotal.toFixed(2)} € / mes.
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className={`text-xs font-bold ${style.text}`}>
+                      {categoryMonthlyTotal.toFixed(2)} € / mes.
+                    </span>
+                    <span className={`text-xs transition-transform ${style.text}`}>
+                      {isCollapsed ? '▸' : '▾'}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-2.5 pl-1">
-                  
-                  {items.map((sub) => {
+                {!isCollapsed && (
+                  <div className="space-y-2.5 pl-1">
+                    {items.map((sub) => {
+                    
                     const days = getDaysUntil(sub.next_billing_date);
                     const isUrgent = sub.status === 'active' && (days <= 3 || sub.is_trial);
 
@@ -1020,6 +1037,8 @@ export default function KludnyUcetApp() {
                     );
                   })}
                 </div>
+               )}
+                
               </div>
             );
           })}
