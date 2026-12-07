@@ -494,17 +494,35 @@ export default function KludnyUcetApp() {
   // HLAVNÝ DASHBOARD APLIKÁCIE
   return (
     <div className="min-h-screen pb-24 max-w-lg mx-auto px-4 pt-5">
-      {/* Hlavička */}
+            {/* Hlavička */}
       <header className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-            <ShieldCheck className="w-5 h-5" />
+        <style>{`
+          @keyframes kludnyShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+          .kludny-title-anim {
+            background: linear-gradient(90deg, #ffffff 0%, #34d399 35%, #a7f3d0 50%, #10b981 65%, #ffffff 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: kludnyShimmer 4.5s ease-in-out infinite;
+          }
+        `}</style>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <ShieldCheck className="w-5 h-5 animate-pulse" />
           </div>
           <div>
-            <h1 className="font-bold text-lg leading-tight text-white">Kľudný Účet</h1>
-            <p className="text-[11px] text-zinc-400 truncate max-w-[180px]">{user.email}</p>
+            <h1 className="font-extrabold text-xl sm:text-2xl tracking-tight leading-tight kludny-title-anim">
+              Kľudný Účet
+            </h1>
+            <p className="text-[11px] text-zinc-400 truncate max-w-[185px]">{user.email}</p>
           </div>
         </div>
+        
 
         <button
           onClick={handleLogout}
