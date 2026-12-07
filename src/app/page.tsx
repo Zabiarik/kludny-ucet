@@ -700,7 +700,46 @@ export default function KludnyUcetApp() {
           {filterStatus === 'active' ? 'Len aktívne' : 'Všetky (aj zrušené)'}
         </button>
       </div>
+      {/* Výplatný radar - najbližších 7 dní */}
+      {(() => {
+        const upcoming7Days = filteredSubs.filter((sub) => {
+          if (sub.status !== 'active') return false;
+          const days = getDaysUntil(sub.next_billing_date);
+          return days >= 0 && days <= 7;
+        });
 
+        if (upcoming7Days.length === 0) return null;
+
+        const upcomingTotal = upcoming7Days.reduce((sum, sub) => sum + sub.amount, 0);
+
+        return (
+          <div className="mb-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-base">⚡</span>
+                <div>
+                  <p className="text-xs font-bold text-amber-300">
+                    Najbližších 7 dní odíde ({upcoming7Days.length}{' '}
+                    {upcoming7Days.length === 1
+                      ? 'platba'
+                      : upcoming7Days.length < 5
+                      ? 'platby'
+                      : 'platieb'})
+                  </p>
+                  <p className="text-[11px] text-zinc-400 mt-0.5 truncate max-w-[210px]">
+                    {upcoming7Days.map((s) => s.name).join(', ')}
+                  </p>
+                </div>
+              </div>
+              <span className="text-sm font-extrabold text-amber-400">
+                {upcomingTotal.toFixed(2)} €
+              </span>
+            </div>
+          </div>
+        );
+      })()}
+
+      
             {/* Zoznam predplatných */}
       {loadingSubs ? (
         <div className="text-center py-12 text-zinc-500 text-sm">Načítavam predplatné...</div>
