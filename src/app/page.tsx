@@ -701,27 +701,85 @@ export default function KludnyUcetApp() {
         </button>
       </div>
 
-      {/* Zoznam predplatných */}
+            {/* Zoznam predplatných */}
       {loadingSubs ? (
         <div className="text-center py-12 text-zinc-500 text-sm">Načítavam predplatné...</div>
-      ) : filteredSubs.length === 0 ? (
-        <div className="bg-zinc-900/60 border border-dashed border-zinc-800 rounded-2xl p-8 text-center">
-          <Bell className="w-8 h-8 text-zinc-600 mx-auto mb-3" />
-          <h3 className="text-white font-semibold text-base">Zatiaľ žiadne predplatné</h3>
-          <p className="text-zinc-400 text-xs mt-1 max-w-xs mx-auto">
-            Pridaj si Netflix, Spotify, Voyo alebo skúšobnú verziu a my ťa včas upozorníme pred strhnutím platby.
-          </p>
+      ) : subs.length === 0 ? (
+        <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 space-y-4">
+          <div className="text-center">
+            <div className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mb-2.5">
+              <Bell className="w-5 h-5" />
+            </div>
+            <h3 className="text-white font-bold text-base">Vitaj v Kľudnom Účte 👋</h3>
+            <p className="text-zinc-400 text-xs mt-1 max-w-sm mx-auto">
+              Maj všetky trvalé príkazy, inkasá a predplatné na jednom mieste — bez prekvapení na výpise z účtu.
+            </p>
+          </div>
+
+          {/* Prečo používať Kľudný Účet */}
+          <div className="space-y-2 pt-1">
+            <div className="flex items-start gap-2.5 bg-zinc-950/70 border border-zinc-800/80 rounded-xl p-3">
+              <span className="text-base leading-none mt-0.5">💸</span>
+              <div>
+                <p className="text-xs font-semibold text-zinc-200">Odhalíš tiché úniky peňazí</p>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Malé mesačné platby sa nenápadne nazbierajú. Okamžite uvidíš, koľko ťa stoja ročne a čo už nevyužívaš.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 bg-zinc-950/70 border border-zinc-800/80 rounded-xl p-3">
+              <span className="text-base leading-none mt-0.5">⏰</span>
+              <div>
+                <p className="text-xs font-semibold text-zinc-200">Koniec zabudnutým skúšobným verziám</p>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Jedným ťuknutím si pošleš pripomienku do Google Kalendára skôr, než ti strhnú prvú platbu.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 bg-zinc-950/70 border border-zinc-800/80 rounded-xl p-3">
+              <span className="text-base leading-none mt-0.5">🔒</span>
+              <div>
+                <p className="text-xs font-semibold text-zinc-200">100 % súkromie a autopilot</p>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Nepripájaš žiadny bankový účet ani kartu. Dátumy ďalších platieb sa navyše posúvajú automaticky.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3 rýchle kroky ako začať */}
+          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-2">
+              Ako začať v 3 krokoch:
+            </p>
+            <ol className="space-y-1.5 text-xs text-zinc-300 list-decimal list-inside">
+              <li>Pridaj si prvé paušály, energie, Netflix alebo skúšobnú verziu.</li>
+              <li>Označ si smajlíkom, ktoré služby reálne využívaš a ktoré stoja za zrušenie.</li>
+              <li>Sleduj prehľad kategórií a ušetri desiatky eur ročne.</li>
+            </ol>
+          </div>
+
           <button
             onClick={() => {
               resetForm();
               setShowAddModal(true);
             }}
-            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-semibold text-sm"
+            className="w-full flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition"
           >
-            <Plus className="w-4 h-4" /> Pridať prvé predplatné
+            <Plus className="w-4 h-4" /> Pridať prvú položku
           </button>
         </div>
+      ) : filteredSubs.length === 0 ? (
+        <div className="bg-zinc-900/60 border border-dashed border-zinc-800 rounded-2xl p-6 text-center">
+          <p className="text-zinc-300 font-semibold text-sm">Žiadne položky pre zvolený filter</p>
+          <p className="text-zinc-500 text-xs mt-1">
+            Skús prepnúť filter hore na „Všetci“ alebo vypnúť „Len aktívne“.
+          </p>
+        </div>
       ) : (
+      
         <div className="space-y-3">
                     {Object.entries(
             filteredSubs.reduce<Record<string, typeof filteredSubs>>((acc, item) => {
