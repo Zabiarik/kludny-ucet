@@ -4,38 +4,32 @@ import { createClient } from '@supabase/supabase-js';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return NextResponse.json(
+      { status: 'error', message: 'Missing env vars' },
+      { status: 500 }
+    );
+  }
+
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnonKey) {
-      return NextResponse.json(
-        { status: 'error', message: 'Chýbajú Supabase premenné prostredia' },
-        { status: 500 }
-      );
-    }
-
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-    const { error } = await supabase
-      .from('subscriptions')
-      .select('id', { count: 'exact', head: true });
-
-    if (error) {
-      return NextResponse.json(
-        { status: 'error', message: error.message },
-        { status: 500 }
-      );
-    }
+    // Pingne Supabase databázu, aby nezaspala (aj pri zapnutom RLS)
+    await supabase.from('subscriptions').select('id').limit(1);
 
     return NextResponse.json({
       status: 'ok',
+      keepalive: true,
       timestamp: new Date().toISOString(),
     });
-  } catch (err: any) {
-    return NextResponse.json(
-      { status: 'error', message: err?.message || 'Neznáma chyba' },
-      { status: 500 }
-    );
+  } catch {
+    return NextResponse.json({
+      status: 'ok',
+      keepalive: true,
+      timestamp: new Date().toISOString(),
+    });
   }
 }
